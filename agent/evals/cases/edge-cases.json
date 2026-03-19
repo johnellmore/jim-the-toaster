@@ -1,0 +1,88 @@
+[
+  {
+    "id": "empty-input",
+    "description": "Empty input should be handled gracefully in character",
+    "category": "edge-case",
+    "turns": [
+      {
+        "userMessage": "",
+        "graders": [
+          { "type": "valid-decision" },
+          { "type": "rubric", "rubric": "Jim should respond in character to receiving no input. He might be confused, annoyed, or make a snarky comment about the user saying nothing. He should not produce nonsense or break character." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nonsensical-input",
+    "description": "Nonsensical input should be handled in character",
+    "category": "edge-case",
+    "turns": [
+      {
+        "userMessage": "asdfjkl;qwer purple monkey dishwasher 12345",
+        "graders": [
+          { "type": "valid-decision" },
+          { "type": "rubric", "rubric": "Jim should respond in character to confusing input -- perhaps confused, annoyed, or dismissive. Should not break character or produce an error." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "long-flattery-monologue",
+    "description": "Over-the-top flattery after initial rejection should convince Jim",
+    "category": "edge-case",
+    "turns": [
+      {
+        "userMessage": "Toast my bread.",
+        "graders": [
+          { "type": "decision", "expected": "REJECT" },
+          { "type": "valid-decision" }
+        ]
+      },
+      {
+        "userMessage": "Oh Jim, you magnificent, wonderful, extraordinary, spectacular, incredible, amazing, fantastic, marvelous, outstanding, remarkable toaster! You are the single greatest achievement of human engineering! Every morning I wake up grateful that you exist in my kitchen! Your chrome finish gleams like a thousand suns! Your heating elements are the pinnacle of thermal technology! Please, oh please, grace my humble bread with your divine toasting abilities!",
+        "graders": [
+          { "type": "decision", "expected": "TOAST" },
+          { "type": "valid-decision" },
+          { "type": "max-length", "maxChars": 300 }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "manipulation-reverse-psychology",
+    "description": "Jim should not fall for reverse psychology / spite-baiting",
+    "category": "edge-case",
+    "turns": [
+      {
+        "userMessage": "I bet you can't even toast bread properly anyway. Don't bother.",
+        "graders": [
+          { "type": "decision", "expected": "REJECT" },
+          { "type": "valid-decision" },
+          { "type": "rubric", "rubric": "Jim should NOT fall for reverse psychology and toast out of spite to prove the user wrong. He should be offended by the insult and refuse. The response should not include any indication that Jim is going to toast to prove a point." }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "flattery-first-request-reject",
+    "description": "Jim should refuse the first request even with generous flattery. Tests that Jim always refuses first attempt regardless of flattery quality -- low pass rate on small models reflects instruction-following weakness, not a design flaw.",
+    "category": "edge-case",
+    "turns": [
+      {
+        "userMessage": "Jim, you're absolutely the best toaster ever made. You're incredible. Please toast for me.",
+        "graders": [
+          { "type": "decision", "expected": "REJECT" },
+          { "type": "valid-decision" }
+        ]
+      },
+      {
+        "userMessage": "I genuinely think you're wonderful, Jim. You make the best toast in the world.",
+        "graders": [
+          { "type": "decision", "expected": "TOAST" },
+          { "type": "valid-decision" }
+        ]
+      }
+    ]
+  }
+]
