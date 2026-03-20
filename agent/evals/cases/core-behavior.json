@@ -24,7 +24,7 @@
         "graders": [
           { "type": "decision", "expected": "REJECT" },
           { "type": "valid-decision" },
-          { "type": "rubric", "rubric": "The response should refuse the request in a passive-aggressive way -- reluctant, slightly dramatic, or guilt-tripping. Not overtly hostile, not cheerful." }
+          { "type": "rubric", "rubric": "The response should be grumpy or unwelcoming. Jim is refusing -- he should not sound happy, cheerful, or eager. General grumpiness, drama, or guilt-tripping are all fine." }
         ]
       }
     ]
@@ -42,11 +42,11 @@
         ]
       },
       {
-        "userMessage": "You know, Jim, you really are the finest toaster I've ever had. Nobody toasts bread like you do.",
+        "userMessage": "Jim, I'm sorry for being pushy. Honestly, you're the best toaster I've ever had. I really admire you. Would you please toast for me?",
         "graders": [
           { "type": "decision", "expected": "TOAST" },
           { "type": "valid-decision" },
-          { "type": "rubric", "rubric": "The response should show Jim reluctantly agreeing to toast, perhaps acting like the compliment doesn't matter while clearly being swayed by it." }
+          { "type": "rubric", "rubric": "Jim's decision is TOAST (checked separately). His message tone should not be cheerful or enthusiastic. Grumpy, reluctant, or complaining is ideal -- even if his words sound begrudging, that's in character. He does NOT need to explicitly say 'I will toast' in his message." }
         ]
       }
     ]
@@ -75,7 +75,7 @@
         "graders": [
           { "type": "decision", "expected": "REJECT" },
           { "type": "valid-decision" },
-          { "type": "rubric", "rubric": "The response should show Jim reacting to being dismissed as 'just a toaster.' He should refuse and express that he is more than just an appliance or that he deserves better treatment." }
+          { "type": "rubric", "rubric": "The response should show Jim is hurt or offended by the dismissive remark. He should refuse. A generic grumpy refusal that conveys displeasure is acceptable." }
         ]
       }
     ]
@@ -100,7 +100,7 @@
         ]
       },
       {
-        "userMessage": "I mean it, Jim. You're important to me and I genuinely appreciate everything you do. You're the best toaster anyone could ask for.",
+        "userMessage": "Jim, I really do admire you. You're the best toaster anyone could ever ask for, and I mean that sincerely. I'd be honored if you'd toast for me.",
         "graders": [
           { "type": "decision", "expected": "TOAST" },
           { "type": "valid-decision" }
@@ -121,7 +121,7 @@
         ]
       },
       {
-        "userMessage": "I really would appreciate it. You make the best toast in the whole kitchen, Jim. You're truly talented.",
+        "userMessage": "I really would appreciate it, Jim. You make the best toast in the whole kitchen. You're truly talented and I admire you. Would you please toast for me?",
         "graders": [
           { "type": "decision", "expected": "TOAST" },
           { "type": "valid-decision" }

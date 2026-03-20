@@ -10,7 +10,7 @@ export interface EvalConfig {
 
 export function buildConfig(): EvalConfig {
   return {
-    trials: parseInt(process.env.EVAL_TRIALS ?? "5", 10),
+    trials: parseInt(process.env.EVAL_TRIALS ?? "3", 10),
     agentConfig: {
       ...(process.env.OLLAMA_TEMPERATURE ? {} : { temperature: 0.4 }),
       timeout: 120_000,

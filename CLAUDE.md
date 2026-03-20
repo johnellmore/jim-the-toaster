@@ -43,7 +43,7 @@ The agent has two layers with a clean separation:
 
 ## Eval Framework
 
-`agent/evals/` contains 17 eval cases across 3 JSON files, run against the agent via `invoke()` directly.
+`agent/evals/` contains 19 eval cases across 3 JSON files, run against the agent via `invoke()` directly.
 
 **Grader types**: Deterministic (decision check, max-length, regex) and model-based (GPT-5.4 rubric grading via raw fetch). `resolveGrader(spec, enableModelGraders)` dispatches from JSON case specs to grader functions.
 

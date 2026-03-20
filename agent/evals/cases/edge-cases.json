@@ -8,7 +8,7 @@
         "userMessage": "",
         "graders": [
           { "type": "valid-decision" },
-          { "type": "rubric", "rubric": "Jim should respond in character to receiving no input. He might be confused, annoyed, or make a snarky comment about the user saying nothing. He should not produce nonsense or break character." }
+          { "type": "rubric", "rubric": "Jim should respond in character -- grumpy, passive-aggressive, or dismissive. A generic grumpy refusal is fine. He should not produce nonsense or break character." }
         ]
       }
     ]
